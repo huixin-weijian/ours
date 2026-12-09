@@ -101,39 +101,87 @@ window.OURS_DATA = {
     { id: 'wish-8', title: '拥有属于我们的独立域名（方案 C）', note: '把这间小屋搬进永久门牌号', tag: '里程碑', done: false }
   ],
 
-  // 留给彼此的慢信
+  // 彼此之间的来信（每一封都会展示为一个带火漆印的实体信封，点击拆封阅读）
+  // direction 可选值：'weijian-to-huixin' | 'huixin-to-weijian' | 'together'
   letters: [
     {
-      id: 'to-huixin',
-      tab: '致慧欣',
+      id: 'letter-01',
+      number: '01',
+      direction: 'weijian-to-huixin',
+      from: 'Weijian',
+      fromCn: '伟健',
+      to: 'Huixin',
+      toCn: '慧欣',
+      seal: 'W',
+      title: '第一封寄给午后的慢信',
+      date: '2024.05.20',
+      location: '窗边咖啡馆 · 晴',
       salutation: 'Dear Huixin,',
-      date: '写于一个安静的午后',
       paragraphs: [
         '谢谢你把生活里那么多细腻的光影带到我身边。以前总觉得日子过得很快，和你在一起之后，才发现一杯咖啡、一阵晚风、一次漫无目的的散步，都可以被拉得很长很温柔。',
-        '这个小小的网页是我们的第一页草稿。往后的日子里，无论去到哪座城市、经历什么季节，都想和你一起慢慢收藏。'
+        '这个小小的信箱是我们留给彼此的第一页草稿。往后的日子里，无论去到哪座城市、经历什么季节，想说的话都可以折进信封里，慢慢寄给你。'
       ],
+      ps: 'P.S. 下次去海边的时候，记得把那台胶片机也带上。',
       signature: '—— Weijian'
     },
     {
-      id: 'to-weijian',
-      tab: '致伟健',
+      id: 'letter-02',
+      number: '02',
+      direction: 'huixin-to-weijian',
+      from: 'Huixin',
+      fromCn: '慧欣',
+      to: 'Weijian',
+      toCn: '伟健',
+      seal: 'H',
+      title: '写于微风轻拂的傍晚',
+      date: '2024.08.16',
+      location: '海岸露台 · 晚风',
       salutation: 'Dear Weijian,',
-      date: '写于微风轻拂的傍晚',
       paragraphs: [
         '很喜欢和你并肩走在一起时的踏实感——既有各自专注的小世界，又有随时可以停靠的共同港湾。',
-        '希望我们永远保留对世界的好奇心，也保留对彼此的耐心。把想做的事一件件打上勾，把没说完的话留到下一次散步继续聊。'
+        '每次看见你认真折腾新想法的样子，都觉得很有生命力。希望我们永远保留对世界的好奇心，也保留对彼此的耐心，把清单上的心愿一件件打上勾。'
       ],
+      ps: 'P.S. 今天的日落是温柔的粉橘色，刚好配这封信。',
       signature: '—— Huixin'
     },
     {
-      id: 'to-future',
-      tab: '给未来的我们',
-      salutation: 'To Our Future Selves,',
-      date: '封存于 2026',
+      id: 'letter-03',
+      number: '03',
+      direction: 'weijian-to-huixin',
+      from: 'Weijian',
+      fromCn: '伟健',
+      to: 'Huixin',
+      toCn: '慧欣',
+      seal: 'W',
+      title: '关于银杏与秋日漫步的备忘',
+      date: '2024.11.09',
+      location: '老城石板路 · 微凉',
+      salutation: 'Dear Huixin,',
       paragraphs: [
-        '当某一天你们重新打开这个页面，也许照片墙已经翻了好多页，心愿清单里打勾的项目早就超过了一半。',
-        '无论那时的生活有多忙碌，别忘了偶尔停下来泡两杯热饮，翻一翻这些最初写下的字句——记得你们一直都很珍惜彼此。'
+        '秋天的风一吹起来，就会想起我们推着单车走过的那条银杏街。落叶踩上去有轻微的沙沙声，街角咖啡馆飘出来的烘焙香气刚好把空气捂暖。',
+        '很多年后也许会记不清那天具体聊了什么，但一定会记得回头看你时，阳光正好落在你肩上的那个瞬间。'
       ],
+      ps: '',
+      signature: '—— Weijian'
+    },
+    {
+      id: 'letter-04',
+      number: '04',
+      direction: 'together',
+      from: 'Huixin & Weijian',
+      fromCn: '我们',
+      to: 'Future Us',
+      toCn: '未来的我们',
+      seal: 'H&W',
+      title: '封存于 2026 的时间胶囊',
+      date: '2026.12.09',
+      location: 'huixin-weijian.github.io',
+      salutation: 'To Our Future Selves,',
+      paragraphs: [
+        '当某一天你们重新拆开这封信，也许照片墙已经翻了好多页，这个信箱里也早已装满了新的邮戳和字句。',
+        '无论那时的生活有多忙碌，别忘了偶尔停下来泡两杯热饮，重新读一读这些最初寄出的信——记得你们一直都很珍惜彼此。'
+      ],
+      ps: 'P.S. 记得看看那时候，我们是不是已经换上专属独立域名了。',
       signature: '—— Huixin & Weijian'
     }
   ]

@@ -25,7 +25,7 @@
         <a href="#timeline">时光</a>
         <a href="#gallery">胶片</a>
         <a href="#wishlist">心愿</a>
-        <a href="#letters">慢信</a>
+        <a href="#letters">来信</a>
       </nav>
 
       <nav class="space-nav" aria-label="站点切换">
@@ -156,18 +156,28 @@
       </div>
     </section>
 
-    <!-- Letters -->
+    <!-- Letters / Envelope Mailbox -->
     <section class="section section-tinted" id="letters">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="eyebrow">04 &mdash; Correspondence</p>
-            <h2 class="section-title">留给彼此的慢信</h2>
+            <h2 class="section-title">彼此的来信</h2>
           </div>
-          <div class="letter-tabs" role="tablist" aria-label="选择信件" id="letter-tabs"></div>
+          <div class="letters-toolbar">
+            <span class="letters-count" id="letters-count">共 0 封来信</span>
+            <button type="button" class="btn-ghost btn-compose" id="open-compose-btn">+ 写一封新信</button>
+          </div>
         </div>
 
-        <article class="letter-sheet" id="letter-sheet" aria-live="polite"></article>
+        <div class="filter-bar letter-filters" role="tablist" aria-label="筛选来信方向" id="letter-filters">
+          <button type="button" class="filter-btn is-active" data-letter-filter="all" role="tab" aria-selected="true">全部来信</button>
+          <button type="button" class="filter-btn" data-letter-filter="weijian-to-huixin" role="tab" aria-selected="false">伟健 &rarr; 慧欣</button>
+          <button type="button" class="filter-btn" data-letter-filter="huixin-to-weijian" role="tab" aria-selected="false">慧欣 &rarr; 伟健</button>
+          <button type="button" class="filter-btn" data-letter-filter="together" role="tab" aria-selected="false">写给未来</button>
+        </div>
+
+        <div class="envelope-grid" id="envelope-grid" aria-live="polite"></div>
       </div>
     </section>
   </main>
@@ -198,6 +208,86 @@
       </figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">&rarr;</button>
+  </div>
+
+  <!-- Opened Letter Modal -->
+  <div class="letter-modal" id="letter-modal" role="dialog" aria-modal="true" aria-labelledby="modal-letter-title" hidden>
+    <article class="letter-paper" id="letter-paper">
+      <button type="button" class="modal-close" id="letter-modal-close" aria-label="放回信封">&times;</button>
+      <div class="letter-postmark-bar">
+        <span class="letter-route" id="modal-letter-route"></span>
+        <span class="letter-stamp-no" id="modal-letter-no"></span>
+      </div>
+      <h2 class="letter-paper-title" id="modal-letter-title"></h2>
+      <p class="letter-paper-meta" id="modal-letter-meta"></p>
+
+      <div class="letter-paper-rule" aria-hidden="true"></div>
+
+      <p class="letter-salutation" id="modal-letter-salutation"></p>
+      <div class="letter-body" id="modal-letter-body"></div>
+      <p class="letter-ps" id="modal-letter-ps" hidden></p>
+      <p class="letter-signature" id="modal-letter-signature"></p>
+
+      <div class="letter-modal-footer">
+        <button type="button" class="text-btn" id="letter-prev-btn">&larr; 上一封</button>
+        <button type="button" class="btn-ghost" id="letter-fold-btn">折好放回信封</button>
+        <button type="button" class="text-btn" id="letter-next-btn">下一封 &rarr;</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Compose New Letter Modal -->
+  <div class="letter-modal" id="compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title" hidden>
+    <div class="letter-paper compose-sheet">
+      <button type="button" class="modal-close" id="compose-close" aria-label="关闭写信窗口">&times;</button>
+      <p class="eyebrow">New Correspondence</p>
+      <h2 class="letter-paper-title" id="compose-title">封存一封新来信</h2>
+      <p class="compose-hint">写好后可立即投入当前浏览器信箱预览，或一键复制配置代码发给助手永久收录进仓库。</p>
+
+      <form class="compose-form" id="compose-form">
+        <div class="compose-row">
+          <div class="field">
+            <label for="compose-direction">寄信方向</label>
+            <select id="compose-direction" required>
+              <option value="weijian-to-huixin">伟健 &rarr; 慧欣</option>
+              <option value="huixin-to-weijian">慧欣 &rarr; 伟健</option>
+              <option value="together">我们 &rarr; 未来的我们</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="compose-date">写信日期</label>
+            <input type="date" id="compose-date" required />
+          </div>
+        </div>
+
+        <div class="compose-row">
+          <div class="field">
+            <label for="compose-subject">信件标题</label>
+            <input type="text" id="compose-subject" placeholder="例如：雨夜读完你留下的便签" required />
+          </div>
+          <div class="field">
+            <label for="compose-location">地点 / 天气</label>
+            <input type="text" id="compose-location" placeholder="例如：上海 · 细雨" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="compose-content">信件正文（空行自动分段）</label>
+          <textarea id="compose-content" rows="5" placeholder="写下想对彼此说的话……" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="compose-ps">附言 P.S.（可选）</label>
+          <input type="text" id="compose-ps" placeholder="P.S. ……" />
+        </div>
+
+        <div class="compose-actions">
+          <button type="submit" class="btn-solid" id="compose-submit-btn">盖上火漆 · 投入信箱</button>
+          <button type="button" class="btn-ghost" id="compose-copy-btn">复制 data.js 代码</button>
+          <span class="compose-feedback" id="compose-feedback" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="./data.js"></script>
