@@ -1,0 +1,20 @@
+{
+  "name": "Ours — Huixin & Weijian",
+  "short_name": "Ours",
+  "start_url": "/ours/",
+  "display": "standalone",
+  "background_color": "#FFFDFB",
+  "theme_color": "#FFFDFB",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

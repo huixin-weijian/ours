@@ -4,14 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ours — Huixin &amp; Weijian</title>
-  <meta name="description" content="Huixin &amp; Weijian 的共同空间：记录相伴时光、回忆时间轴、胶片记忆墙、共同心愿清单与慢信。" />
+  <meta name="description" content="Huixin &amp; Weijian 的共同空间：相伴时光、双人足迹地图、胶片记忆墙、心愿清单、约会抽签机、暗号与时光胶囊来信、悄悄话留言墙。" />
+  <meta name="theme-color" content="#FFFDFB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Ours" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ours — Huixin &amp; Weijian 的共同空间" />
+  <meta property="og:description" content="把两个人走过的四季、看过的海、来往的信件与心愿，安放进这本晴朗翻页的册子里。" />
+  <meta property="og:url" content="https://huixin-weijian.github.io/ours/" />
+  <meta property="og:image" content="https://huixin-weijian.github.io/ours/assets/hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Anniversary / Special Day Celebration Banner -->
+  <div class="celebration-banner" id="celebration-banner" hidden>
+    <div class="container celebration-inner">
+      <div class="celebration-text">
+        <strong id="celebration-title">周年纪念日快乐 ✨</strong>
+        <span id="celebration-msg">又一起走过晴朗的一年，愿往后四季都温柔明亮。</span>
+      </div>
+      <button type="button" class="celebration-close" id="celebration-close" aria-label="关闭横幅">&times;</button>
+    </div>
+  </div>
 
   <header class="masthead">
     <div class="container masthead-inner">
@@ -23,9 +47,11 @@
 
       <nav class="section-nav" aria-label="页内导航">
         <a href="#timeline">时光</a>
+        <a href="#footprints">足迹</a>
         <a href="#gallery">胶片</a>
         <a href="#wishlist">心愿</a>
         <a href="#letters">来信</a>
+        <a href="#whispers">留言</a>
       </nav>
 
       <nav class="space-nav" aria-label="站点切换">
@@ -51,7 +77,10 @@
           <div class="counter-panel" aria-label="在一起计时器">
             <div class="counter-header">
               <span class="counter-caption">Together For &mdash; 相伴至今</span>
-              <button type="button" class="text-btn" id="edit-date-btn">自定义日期</button>
+              <div class="counter-actions">
+                <button type="button" class="text-btn" id="celebrate-preview-btn" title="预演纪念日彩带与祝福彩蛋">🎉 彩蛋预演</button>
+                <button type="button" class="text-btn" id="edit-date-btn">自定义日期</button>
+              </div>
             </div>
             <div class="counter-grid" id="counter-display">
               <div class="counter-unit">
@@ -84,18 +113,18 @@
         </div>
 
         <figure class="hero-figure">
-          <div class="hero-frame">
-            <img src="./assets/hero.jpg" alt="午后阳光下的两杯手冲咖啡与亚麻手账本" />
+          <div class="hero-frame tilt-card">
+            <img src="./assets/hero.jpg" alt="晴朗海边露台上的两杯冰拿铁与速写本" />
           </div>
           <figcaption class="hero-figcaption">
-            <span>Plate 01 &mdash; Morning Light</span>
-            <span>35mm Film Archive</span>
+            <span>Plate 01 &mdash; Summer Terrace</span>
+            <span>Daylight Film Archive</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Timeline -->
+    <!-- 01 Timeline -->
     <section class="section" id="timeline">
       <div class="container">
         <div class="section-head">
@@ -115,12 +144,83 @@
       </div>
     </section>
 
-    <!-- Gallery -->
-    <section class="section section-tinted" id="gallery">
+    <!-- 02 Travel Footprint Map -->
+    <section class="section section-tinted" id="footprints">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">02 &mdash; Contact Sheet</p>
+            <p class="eyebrow">02 &mdash; Footprints</p>
+            <h2 class="section-title">双人足迹地图</h2>
+          </div>
+          <div class="map-stats" id="map-stats"></div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-board">
+            <svg class="footprint-svg" id="footprint-svg" viewBox="0 0 800 500" role="img" aria-label="双人旅行足迹地图">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#eaf6ff" />
+                  <stop offset="100%" stop-color="#f5fbff" />
+                </linearGradient>
+                <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#fff8f0" />
+                </linearGradient>
+              </defs>
+              <rect width="800" height="500" rx="16" fill="url(#seaGrad)" />
+              <!-- Subtle latitude/longitude arcs -->
+              <g stroke="rgba(26,150,216,0.09)" stroke-width="1" fill="none">
+                <line x1="0" y1="125" x2="800" y2="125" />
+                <line x1="0" y1="250" x2="800" y2="250" />
+                <line x1="0" y1="375" x2="800" y2="375" />
+                <line x1="200" y1="0" x2="200" y2="500" />
+                <line x1="400" y1="0" x2="400" y2="500" />
+                <line x1="600" y1="0" x2="600" y2="500" />
+              </g>
+              <!-- Stylized East Asia & China mainland + coastal islands -->
+              <path d="M 110,165 C 145,115 215,92 295,102 C 350,108 395,88 455,78 C 520,66 588,78 622,126 C 642,155 612,188 594,210 C 606,238 625,264 618,296 C 610,335 588,376 558,412 C 522,442 468,448 424,424 C 385,436 335,438 292,414 C 245,388 214,344 162,324 C 115,305 84,262 92,216 Z"
+                    fill="url(#landGrad)" stroke="rgba(26,150,216,0.22)" stroke-width="1.6" />
+              <!-- Island cluster (East Sea / Japan coast) -->
+              <path d="M 692,210 C 712,202 738,225 734,254 C 728,282 706,294 694,282 C 684,270 682,226 692,210 Z"
+                    fill="url(#landGrad)" stroke="rgba(26,150,216,0.22)" stroke-width="1.5" />
+              <ellipse cx="604" cy="405" rx="11" ry="19" fill="url(#landGrad)" stroke="rgba(26,150,216,0.22)" stroke-width="1.4" />
+              <!-- Dynamic route curves & city pins rendered by JS -->
+              <g id="map-routes"></g>
+              <g id="map-pins"></g>
+            </svg>
+
+            <div class="map-legend">
+              <span><i class="legend-dot is-visited"></i> 已一起去过</span>
+              <span><i class="legend-dot is-planned"></i> 下一个想去的地方</span>
+            </div>
+          </div>
+
+          <aside class="city-card" id="city-card" aria-live="polite">
+            <div class="city-photo-wrap">
+              <img id="city-photo" src="./assets/hero.jpg" alt="" />
+              <span class="city-status-tag" id="city-status-tag">已点亮</span>
+            </div>
+            <div class="city-card-body">
+              <div class="city-card-head">
+                <h3 id="city-name">上海</h3>
+                <span class="city-en" id="city-en">Shanghai</span>
+              </div>
+              <p class="city-date" id="city-date"></p>
+              <p class="city-note" id="city-note"></p>
+              <div class="city-chips" id="city-chips"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 &mdash; Contact Sheet</p>
             <h2 class="section-title">胶片记忆墙</h2>
           </div>
           <p class="section-hint">点击任意画面可全屏翻阅</p>
@@ -130,12 +230,12 @@
       </div>
     </section>
 
-    <!-- Bucket List -->
-    <section class="section" id="wishlist">
+    <!-- 04 Bucket List + Weekend Date Gacha -->
+    <section class="section section-tinted" id="wishlist">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">03 &mdash; Shared Dreams</p>
+            <p class="eyebrow">04 &mdash; Shared Dreams &amp; Weekend Gacha</p>
             <h2 class="section-title">共同心愿清单</h2>
           </div>
           <div class="wishlist-status">
@@ -153,15 +253,62 @@
         </div>
 
         <ul class="wish-grid" id="wish-list"></ul>
+
+        <!-- Weekend Date / Food Gacha Card -->
+        <div class="gacha-panel" id="gacha-panel">
+          <div class="gacha-copy">
+            <p class="eyebrow">Weekend Picker &mdash; 约会抽签机</p>
+            <h3 class="gacha-title">今天吃什么，或者周末去哪玩？</h3>
+            <p class="gacha-desc">犯选择困难症的时候，挑一个分类，点一下抽一张今日专属约会签。</p>
+
+            <div class="filter-bar gacha-filters" id="gacha-filters">
+              <button type="button" class="filter-btn is-active" data-gacha-cat="all">全部随机</button>
+              <button type="button" class="filter-btn" data-gacha-cat="food">今天吃什么</button>
+              <button type="button" class="filter-btn" data-gacha-cat="outing">周末去哪玩</button>
+              <button type="button" class="filter-btn" data-gacha-cat="cozy">宅家小确幸</button>
+            </div>
+
+            <div class="gacha-actions">
+              <button type="button" class="btn-solid" id="gacha-draw-btn">✨ 抽一张约会签</button>
+              <button type="button" class="btn-ghost" id="gacha-add-toggle">+ 添一条新点子</button>
+            </div>
+
+            <form class="gacha-add-form" id="gacha-add-form" hidden>
+              <select id="gacha-new-cat" aria-label="选择分类">
+                <option value="food">今天吃什么</option>
+                <option value="outing">周末去哪玩</option>
+                <option value="cozy">宅家小确幸</option>
+              </select>
+              <input type="text" id="gacha-new-title" placeholder="输入约会或美食点子…" required />
+              <input type="text" id="gacha-new-tip" placeholder="附一句小提示（可选）" />
+              <button type="submit" class="btn-solid">加入签筒</button>
+            </form>
+          </div>
+
+          <div class="gacha-stage">
+            <div class="gacha-card" id="gacha-card">
+              <div class="gacha-face gacha-front">
+                <span class="gacha-badge">H &amp; W · LUCKY DRAW</span>
+                <p class="gacha-front-main">点击抽取<br />今天的快乐灵感</p>
+                <span class="gacha-front-sub">Tap to draw a card</span>
+              </div>
+              <div class="gacha-face gacha-back">
+                <span class="gacha-badge" id="gacha-result-cat">约会灵感</span>
+                <h4 class="gacha-result-title" id="gacha-result-title">准备就绪</h4>
+                <p class="gacha-result-tip" id="gacha-result-tip">点击左侧按钮开始抽签吧～</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Letters / Envelope Mailbox -->
-    <section class="section section-tinted" id="letters">
+    <!-- 05 Letters / Envelope Mailbox -->
+    <section class="section" id="letters">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">04 &mdash; Correspondence</p>
+            <p class="eyebrow">05 &mdash; Correspondence</p>
             <h2 class="section-title">彼此的来信</h2>
           </div>
           <div class="letters-toolbar">
@@ -180,6 +327,41 @@
         <div class="envelope-grid" id="envelope-grid" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- 06 Whispers / Couple Note Wall -->
+    <section class="section section-tinted" id="whispers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">06 &mdash; Whisper Wall</p>
+            <h2 class="section-title">悄悄话便签墙</h2>
+          </div>
+          <p class="section-hint">贴一张此刻的心情便签，或复制发给助手同步到云端</p>
+        </div>
+
+        <form class="whisper-composer" id="whisper-form">
+          <div class="whisper-controls">
+            <div class="author-switch" role="radiogroup" aria-label="选择留言身份" id="whisper-author-switch">
+              <button type="button" class="author-btn is-active" data-author="weijian">伟健</button>
+              <button type="button" class="author-btn" data-author="huixin">慧欣</button>
+            </div>
+            <select id="whisper-mood" aria-label="选择心情">
+              <option value="☀️ 晴朗">☀️ 晴朗</option>
+              <option value="🌸 开心">🌸 开心</option>
+              <option value="💌 想你">💌 想你</option>
+              <option value="🍦 馋了">🍦 馋了</option>
+              <option value="🌙 晚安">🌙 晚安</option>
+            </select>
+          </div>
+          <div class="whisper-input-row">
+            <input type="text" id="whisper-input" maxlength="140" placeholder="写一句此刻想对对方说的悄悄话……" required />
+            <button type="submit" class="btn-solid" id="whisper-submit-btn">贴上便签</button>
+          </div>
+        </form>
+
+        <div class="whisper-grid" id="whisper-grid" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="colophon">
@@ -189,9 +371,28 @@
         <a href="/huixin/">Huixin 的主页</a>
         <a href="/weijian/">Weijian 的主页</a>
       </div>
-      <p class="colophon-note">Ours Archive &middot; <span id="year-now"></span></p>
+      <p class="colophon-note">Ours Archive &middot; 支持「添加到手机主屏幕」&middot; <span id="year-now"></span></p>
     </div>
   </footer>
+
+  <!-- Floating Mini Vinyl Music Player -->
+  <aside class="vinyl-player" id="vinyl-player" aria-label="迷你黑胶音乐盒">
+    <button type="button" class="vinyl-disc-btn" id="vinyl-toggle-btn" aria-label="播放或暂停背景音乐" title="播放 / 暂停音乐">
+      <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">
+        <span class="vinyl-label"></span>
+      </span>
+    </button>
+    <div class="vinyl-info">
+      <strong class="vinyl-title" id="vinyl-title">夏日海风</strong>
+      <span class="vinyl-artist" id="vinyl-artist">点击黑胶播放</span>
+    </div>
+    <div class="vinyl-controls">
+      <button type="button" class="vinyl-ctrl-btn" id="vinyl-prev-btn" aria-label="上一曲">&lsaquo;</button>
+      <button type="button" class="vinyl-ctrl-btn" id="vinyl-play-btn" aria-label="播放或暂停">&#9654;</button>
+      <button type="button" class="vinyl-ctrl-btn" id="vinyl-next-btn" aria-label="下一曲">&rsaquo;</button>
+      <button type="button" class="vinyl-ctrl-btn vinyl-collapse-btn" id="vinyl-collapse-btn" aria-label="收起或展开播放器">&minus;</button>
+    </div>
+  </aside>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
@@ -236,13 +437,43 @@
     </article>
   </div>
 
+  <!-- Secret Passcode Unlock Modal -->
+  <div class="letter-modal" id="passcode-modal" role="dialog" aria-modal="true" aria-labelledby="passcode-title" hidden>
+    <div class="letter-paper compact-modal">
+      <button type="button" class="modal-close" id="passcode-close" aria-label="关闭">&times;</button>
+      <p class="eyebrow">🔐 Secret Wax Seal</p>
+      <h2 class="letter-paper-title" id="passcode-title">这封信盖上了私密暗号印</h2>
+      <p class="compose-hint" id="passcode-hint"></p>
+      <form class="passcode-form" id="passcode-form">
+        <input type="text" id="passcode-input" placeholder="输入暗号解开火漆…" autocomplete="off" required />
+        <button type="submit" class="btn-solid">解开火漆</button>
+      </form>
+      <p class="passcode-error" id="passcode-error" hidden>暗号不太对哦，再想想看～</p>
+    </div>
+  </div>
+
+  <!-- Time Capsule Locked Modal -->
+  <div class="letter-modal" id="capsule-modal" role="dialog" aria-modal="true" aria-labelledby="capsule-title" hidden>
+    <div class="letter-paper compact-modal">
+      <button type="button" class="modal-close" id="capsule-close" aria-label="关闭">&times;</button>
+      <p class="eyebrow">⏳ Time Capsule</p>
+      <h2 class="letter-paper-title" id="capsule-title">这枚时光胶囊还在沉睡中</h2>
+      <p class="compose-hint" id="capsule-date-label"></p>
+      <div class="capsule-countdown" id="capsule-countdown"></div>
+      <div class="capsule-actions">
+        <button type="button" class="btn-solid" id="capsule-ok-btn">好，耐心等那一天</button>
+        <button type="button" class="text-btn" id="capsule-peek-btn">提前试看（预览模式）</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Compose New Letter Modal -->
   <div class="letter-modal" id="compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title" hidden>
     <div class="letter-paper compose-sheet">
       <button type="button" class="modal-close" id="compose-close" aria-label="关闭写信窗口">&times;</button>
       <p class="eyebrow">New Correspondence</p>
       <h2 class="letter-paper-title" id="compose-title">封存一封新来信</h2>
-      <p class="compose-hint">写好后可立即投入当前浏览器信箱预览，或一键复制配置代码发给助手永久收录进仓库。</p>
+      <p class="compose-hint">支持普通信封、暗号私密信与未来解锁的时光胶囊；写好可立即投入信箱预览或复制代码永久收录。</p>
 
       <form class="compose-form" id="compose-form">
         <div class="compose-row">
@@ -267,13 +498,24 @@
           </div>
           <div class="field">
             <label for="compose-location">地点 / 天气</label>
-            <input type="text" id="compose-location" placeholder="例如：上海 · 细雨" />
+            <input type="text" id="compose-location" placeholder="例如：上海 · 晴" />
+          </div>
+        </div>
+
+        <div class="compose-row">
+          <div class="field">
+            <label for="compose-passcode">🔐 暗号密码（可选，留空不加密）</label>
+            <input type="text" id="compose-passcode" placeholder="例如：0520" />
+          </div>
+          <div class="field">
+            <label for="compose-unlock">⏳ 时光胶囊解锁日（可选）</label>
+            <input type="date" id="compose-unlock" />
           </div>
         </div>
 
         <div class="field">
           <label for="compose-content">信件正文（空行自动分段）</label>
-          <textarea id="compose-content" rows="5" placeholder="写下想对彼此说的话……" required></textarea>
+          <textarea id="compose-content" rows="4" placeholder="写下想对彼此说的话……" required></textarea>
         </div>
 
         <div class="field">
