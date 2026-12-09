@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ours — Huixin &amp; Weijian</title>
+  <meta name="description" content="Huixin &amp; Weijian 的共同空间：记录相伴时光、回忆时间轴、胶片记忆墙、共同心愿清单与慢信。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="/" class="monogram" id="nav-portal" aria-label="返回 H &amp; W 门户">
+        <span class="monogram-letters">H &amp; W</span>
+        <span class="monogram-sep" aria-hidden="true">/</span>
+        <span class="monogram-current">Ours</span>
+      </a>
+
+      <nav class="section-nav" aria-label="页内导航">
+        <a href="#timeline">时光</a>
+        <a href="#gallery">胶片</a>
+        <a href="#wishlist">心愿</a>
+        <a href="#letters">慢信</a>
+      </nav>
+
+      <nav class="space-nav" aria-label="站点切换">
+        <a href="/" class="space-link">门户</a>
+        <a href="/huixin/" class="space-link">Huixin</a>
+        <a href="/weijian/" class="space-link">Weijian</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-since">Since May 20, 2024</p>
+          <h1 class="hero-title">
+            Ours <span class="title-cn">我们的时光册</span>
+          </h1>
+          <p class="hero-lead" id="hero-subtitle-cn"></p>
+          <p class="hero-lead-en" id="hero-subtitle-en"></p>
+
+          <div class="counter-panel" aria-label="在一起计时器">
+            <div class="counter-header">
+              <span class="counter-caption">Together For &mdash; 相伴至今</span>
+              <button type="button" class="text-btn" id="edit-date-btn">自定义日期</button>
+            </div>
+            <div class="counter-grid" id="counter-display">
+              <div class="counter-unit">
+                <span class="counter-value" id="cnt-days">0</span>
+                <span class="counter-label">Days · 天</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="cnt-hours">00</span>
+                <span class="counter-label">Hours · 时</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="cnt-minutes">00</span>
+                <span class="counter-label">Min · 分</span>
+              </div>
+              <div class="counter-unit">
+                <span class="counter-value" id="cnt-seconds">00</span>
+                <span class="counter-label">Sec · 秒</span>
+              </div>
+            </div>
+
+            <form class="date-editor" id="date-editor-form" hidden>
+              <label for="date-input">设置纪念日（仅保存在当前浏览器预览；永久生效请编辑 data.js）：</label>
+              <div class="date-editor-row">
+                <input type="date" id="date-input" required />
+                <button type="submit" class="btn-solid" id="save-date-btn">应用</button>
+                <button type="button" class="btn-ghost" id="reset-date-btn">恢复默认</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-frame">
+            <img src="./assets/hero.jpg" alt="午后阳光下的两杯手冲咖啡与亚麻手账本" />
+          </div>
+          <figcaption class="hero-figcaption">
+            <span>Plate 01 &mdash; Morning Light</span>
+            <span>35mm Film Archive</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" id="timeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 &mdash; Chapters</p>
+            <h2 class="section-title">回忆时间轴</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="筛选回忆分类" id="timeline-filters">
+            <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+            <button type="button" class="filter-btn" data-filter="milestone" role="tab" aria-selected="false">里程碑</button>
+            <button type="button" class="filter-btn" data-filter="travel" role="tab" aria-selected="false">旅行</button>
+            <button type="button" class="filter-btn" data-filter="daily" role="tab" aria-selected="false">日常</button>
+          </div>
+        </div>
+
+        <ol class="timeline-list" id="timeline-list"></ol>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section section-tinted" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 &mdash; Contact Sheet</p>
+            <h2 class="section-title">胶片记忆墙</h2>
+          </div>
+          <p class="section-hint">点击任意画面可全屏翻阅</p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bucket List -->
+    <section class="section" id="wishlist">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 &mdash; Shared Dreams</p>
+            <h2 class="section-title">共同心愿清单</h2>
+          </div>
+          <div class="wishlist-status">
+            <span id="wish-progress-text">0 / 0 已实现</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="wish-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar wish-filters" id="wish-filters">
+          <button type="button" class="filter-btn is-active" data-wish-filter="all">全部</button>
+          <button type="button" class="filter-btn" data-wish-filter="done">已实现</button>
+          <button type="button" class="filter-btn" data-wish-filter="todo">计划中</button>
+        </div>
+
+        <ul class="wish-grid" id="wish-list"></ul>
+      </div>
+    </section>
+
+    <!-- Letters -->
+    <section class="section section-tinted" id="letters">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 &mdash; Correspondence</p>
+            <h2 class="section-title">留给彼此的慢信</h2>
+          </div>
+          <div class="letter-tabs" role="tablist" aria-label="选择信件" id="letter-tabs"></div>
+        </div>
+
+        <article class="letter-sheet" id="letter-sheet" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="container colophon-inner">
+      <a href="/" class="colophon-brand">&larr; 返回 Huixin &amp; Weijian 门户</a>
+      <div class="colophon-links">
+        <a href="/huixin/">Huixin 的主页</a>
+        <a href="/weijian/">Weijian 的主页</a>
+      </div>
+      <p class="colophon-note">Ours Archive &middot; <span id="year-now"></span></p>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片预览" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="关闭预览">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="上一张">&larr;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <div class="lightbox-meta">
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-info"></span>
+        </div>
+        <p id="lightbox-desc"></p>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="下一张">&rarr;</button>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
