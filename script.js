@@ -339,6 +339,12 @@
     return 'seal-together';
   }
 
+  function directionClass(letter) {
+    if (letter.direction === 'huixin-to-weijian') return 'dir-huixin';
+    if (letter.direction === 'weijian-to-huixin') return 'dir-weijian';
+    return 'dir-together';
+  }
+
   function renderEnvelopes() {
     if (!envelopeGrid) return;
     const all = getAllLetters();
@@ -357,7 +363,7 @@
       .map((letter) => {
         const routeText = `${escapeHtml(letter.fromCn)} → ${escapeHtml(letter.toCn)}`;
         return `
-        <button type="button" class="envelope-card" data-letter-id="${escapeHtml(letter.id)}" aria-label="拆开信件：${escapeHtml(letter.title)}">
+        <button type="button" class="envelope-card ${directionClass(letter)}" data-letter-id="${escapeHtml(letter.id)}" aria-label="拆开信件：${escapeHtml(letter.title)}">
           <div class="envelope-stage">
             <div class="envelope-body">
               <div class="envelope-slip" aria-hidden="true">
